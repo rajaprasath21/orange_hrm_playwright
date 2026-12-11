@@ -31,6 +31,7 @@ export default defineConfig({
   //reporter: [['html',{open: 'always'}]],
   //reporter: [['allure-playwright',{ outputFolder: "AllureReport"}]],
   reporter: [['html',{open: 'always'}],['allure-playwright',{ resultsDir: './AllureReport' }]],
+  //reporter: [['html',{open: 'always'}],['allure-playwright',{ resultsDir: './playwright-report/allure-results' }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
 
   timeout: 120000,  // It's for test timeout

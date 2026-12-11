@@ -8,40 +8,33 @@
     "allure_report_gen": "npx allure generate ./AllureReport --clean",
     "allure_report_open": "npx allure open ./allure-report",
     "allure_report_gen_open": "npx allure generate ./AllureReport --clean && npx allure open ./allure-report",
-    "allure_report_serve": "npx allure serve ./AllureReport", 
+    "allure_report_serve": "npx allure serve ./AllureReport",
+    "test_qa_hl": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test",
+    "test_uat_hl": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=uat npx playwright test",
+    "test_qa_hd": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --headed",
+    "test_uat_hd": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=uat npx playwright test --headed",
+    "test_qa_ui": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --ui",
+    "test_uat_ui": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=uat npx playwright test --ui",
+    "test_qa_ch_ui": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --project=chromium --ui",
+    "test_uat_ch_ui": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=uat npx playwright test --project=chromium --ui",
+    "test_qa_ch_hl": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --project=chromium",
+    "test_uat_ch_hl": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=uat npx playwright test --project=chromium",
+    "test_qa_ch_hd": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --project=chromium --headed",
+    "test_uat_ch_hd": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=uat npx playwright test --project=chromium --headed",
+    "test_qa_ch_hd_uitag": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --project=chromium --headed --grep=@UI",
+    "test_uat_ch_hd_uattag": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=uat npx playwright test --project=chromium --headed --grep=@UAT",
+    "test_qa_ch_hd_devtag": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --project=chromium --headed --grep=@DEV",
+    "test_uat_ch_hd_devtag": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=uat npx playwright test --project=chromium --headed --grep=@DEV",
+    "test_qa_ch_hd_lf": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --project=chromium --headed --last-failed",
+    "test_uat_ch_hd_lf": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=uat npx playwright test --project=chromium --headed --last-failed",
 
-    "test_qa_hl": "cross-env ENV_NAME=qa npx playwright test",
-    "test_uat_hl": "cross-env ENV_NAME=uat npx playwright test",
-
-    "test_qa_hd": "cross-env ENV_NAME=qa npx playwright test --headed",
-    "test_uat_hd": "cross-env ENV_NAME=uat npx playwright test --headed",
-
-    "test_qa_ui": "cross-env ENV_NAME=qa npx playwright test --ui",
-    "test_uat_ui": "cross-env ENV_NAME=uat npx playwright test --ui",
-
-    "test_qa_ch_ui": "cross-env ENV_NAME=qa npx playwright test --project=chromium --ui",
-    "test_uat_ch_ui": "cross-env ENV_NAME=uat npx playwright test --project=chromium --ui",
-
-    "test_qa_ch_hl": "cross-env ENV_NAME=qa npx playwright test --project=chromium",
-    "test_uat_ch_hl": "cross-env ENV_NAME=uat npx playwright test --project=chromium",
-    
-    "test_qa_ch_hd": "cross-env ENV_NAME=qa npx playwright test --project=chromium --headed",
-    "test_uat_ch_hd": "cross-env ENV_NAME=uat npx playwright test --project=chromium --headed",
-
-    "test_qa_ch_hd_uitag": "cross-env ENV_NAME=qa npx playwright test --project=chromium --headed --grep=@UI",
-    "test_uat_ch_hd_uattag": "cross-env ENV_NAME=uat npx playwright test --project=chromium --headed --grep=@UAT",
-
-    "test_qa_ch_hd_devtag": "cross-env ENV_NAME=qa npx playwright test --project=chromium --headed --grep=@DEV",
-    "test_uat_ch_hd_devtag": "cross-env ENV_NAME=uat npx playwright test --project=chromium --headed --grep=@DEV",
-
-    "test_qa_ch_hd_lf": "cross-env ENV_NAME=qa npx playwright test --project=chromium --headed --last-failed",
-    "test_uat_ch_hd_lf": "cross-env ENV_NAME=uat npx playwright test --project=chromium --headed --last-failed"
   },
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "rimraf": "^6.1.4"
   },
   "dependencies": {
     "allure-playwright": "^3.16.0",

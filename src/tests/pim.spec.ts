@@ -9,7 +9,7 @@ test("Add Employee with new name",{
         type: "Test case link",
         description: "https://dev.azure.com/rajaprasat21/rajaprasat21/workitems/edit/5/"
     }
-}, async({ page, gotoUrl, loginPage, homePage, pimPage })=>{
+}, async({ page, gotoUrl, homePage, pimPage })=>{
 
     //await loginPage.login();
     // await homePage.clickPimMenu();
@@ -42,12 +42,12 @@ test("Add Employee with new name",{
 })
 
 test("Add Employee with existing name",{ 
-    tag: ['@UI', '@UAT'],
+    tag: ['@UI', '@UAT', '@DEV'],
     annotation: {
         type: "Test case link",
         description: "https://dev.azure.com/rajaprasat21/rajaprasat21/workitems/edit/5/"
     }
-}, async({ page, gotoUrl, loginPage, homePage, pimPage })=>{
+}, async({ page, gotoUrl, homePage, pimPage })=>{
 
     await test.step('Open the PIM Menu', async()=>{
         await homePage.clickPimMenu();
@@ -59,12 +59,13 @@ test("Add Employee with existing name",{
 
     await test.step('Verifying the success message', async()=>{
         const message=await pimPage.getMessage();
-        expect.soft(message).toContain(pimData.success_message);
         pimPage.attachScreenshot("Verifying the success message",test);
+        expect.soft(message).toContain(pimData.success_message);
     });
 
     await test.step('Verifying Employee heading for created employee is visible or not', async()=>{
         await pimPage.checkEmployeeNameHeadingVisible();
+        pimPage.attachScreenshot("Verifying the success message",test);
         const empId= await pimPage.getEmployeeId();
         console.log("Emp Id: "+empId);
     });
