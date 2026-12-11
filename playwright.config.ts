@@ -27,7 +27,10 @@ export default defineConfig({
   /* Opt out of parallel tests on CI. */
   workers: 1,//process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
-  reporter: [['html',{open: 'always'}]],//'html',
+  //reporter: 'html',
+  //reporter: [['html',{open: 'always'}]],
+  //reporter: [['allure-playwright',{ outputFolder: "AllureReport"}]],
+  reporter: [['html',{open: 'always'}],['allure-playwright',{ resultsDir: './AllureReport' }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
 
   timeout: 120000,  // It's for test timeout
