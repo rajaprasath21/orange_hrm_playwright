@@ -1,0 +1,20 @@
+import {test as base } from "../fixtures/page-fixture";
+
+
+type hooksFixture={
+    gotoUrl: void;
+    logout: void;
+}
+
+export const test=base.extend<hooksFixture>({
+    gotoUrl: async({ loginPage },use)=>{
+        await loginPage.pageLoad();
+        await use();
+    },
+    logout: async({ homePage },use)=>{
+        await use();
+        await homePage.logout();
+    }
+})
+
+export {expect} from "@playwright/test";
