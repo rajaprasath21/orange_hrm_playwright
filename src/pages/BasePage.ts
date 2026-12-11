@@ -91,4 +91,12 @@ export class BasePage{
         await expect(this.page).toHaveTitle(expectedTitle);
     }
 
+    async attachScreenshot(screenshotName: string, test: any): Promise<void> {
+
+        await test.info().attach(screenshotName, {
+            body: await this.page.screenshot(),
+            contentType: 'image/png'
+        });
+    }
+
 }

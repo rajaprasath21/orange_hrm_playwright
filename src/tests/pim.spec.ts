@@ -60,6 +60,7 @@ test("Add Employee with existing name",{
     await test.step('Verifying the success message', async()=>{
         const message=await pimPage.getMessage();
         expect.soft(message).toContain(pimData.success_message);
+        pimPage.attachScreenshot("Verifying the success message",test);
     });
 
     await test.step('Verifying Employee heading for created employee is visible or not', async()=>{

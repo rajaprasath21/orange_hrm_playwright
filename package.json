@@ -5,7 +5,10 @@
   "main": "index.js",
   "scripts": {
     "report": "npx playwright show-report",
-    "allure_report": "npx allure generate ./AllureReport --clean && npx allure open ./allure-report",
+    "allure_report_gen": "npx allure generate ./AllureReport --clean",
+    "allure_report_open": "npx allure open ./allure-report",
+    "allure_report_gen_open": "npx allure generate ./AllureReport --clean && npx allure open ./allure-report",
+    "allure_report_serve": "npx allure serve ./AllureReport", 
 
     "test_qa_hl": "cross-env ENV_NAME=qa npx playwright test",
     "test_uat_hl": "cross-env ENV_NAME=uat npx playwright test",
@@ -30,7 +33,7 @@
 
     "test_qa_ch_hd_devtag": "cross-env ENV_NAME=qa npx playwright test --project=chromium --headed --grep=@DEV",
     "test_uat_ch_hd_devtag": "cross-env ENV_NAME=uat npx playwright test --project=chromium --headed --grep=@DEV",
-    
+
     "test_qa_ch_hd_lf": "cross-env ENV_NAME=qa npx playwright test --project=chromium --headed --last-failed",
     "test_uat_ch_hd_lf": "cross-env ENV_NAME=uat npx playwright test --project=chromium --headed --last-failed"
   },
