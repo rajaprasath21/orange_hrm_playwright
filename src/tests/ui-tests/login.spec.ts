@@ -1,5 +1,5 @@
-import {test, expect} from "../fixtures/hooks-fixture";
-import loginData from '../data/login-data.json';
+import {test, expect} from "../../fixtures/hooks-fixture";
+import loginData from '../../test-data/login-data.json';
 
 // test.beforeEach("Before Each Hook", async({ webLoginPage})=>{
 //     await webLoginPage.webPageLoad();

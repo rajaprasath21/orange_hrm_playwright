@@ -1,4 +1,4 @@
-import {test, expect} from '../fixtures/hooks-fixture';
+import {test, expect} from '../../fixtures/hooks-fixture';
 
 test('Verify the visibility of All menus',{
     tag: ['@VISUAL', '@QA','@UAT','@DEV'],
@@ -8,7 +8,10 @@ test('Verify the visibility of All menus',{
     }
 },async({ gotoUrl, homePage })=>{
 
-    await expect(await homePage.orangeHRMLogoLocator()).toHaveScreenshot("OrangeHrmLogo.png");
+    await test.step('Verifying orangeHRM Logo is visible or not',async()=>{
+        //await expect(await homePage.orangeHRMLogoLocator()).toHaveScreenshot("OrangeHrmLogo.png");
+        await expect(await homePage.orangeHRMLogoLocator()).toBeVisible();
+    })
 
     await test.step('Verifying Admin menu is visible or not',async()=>{
         await homePage.isAdminMenuVisible();

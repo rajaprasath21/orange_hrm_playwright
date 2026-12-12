@@ -28,6 +28,8 @@
     "test_qa_ch_hd_lf": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --project=chromium --headed --last-failed",
     "test_uat_ch_hd_lf": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=uat npx playwright test --project=chromium --headed --last-failed",
 
+    "test_qa_ch_hd_sampletag": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --project=chromium --headed --grep=@SAMPLE"
+
   },
   "keywords": [],
   "type": "commonjs",

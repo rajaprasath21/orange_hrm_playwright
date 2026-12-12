@@ -1,0 +1,42 @@
+[
+    {
+        "PO": "PO1",
+        "Vendor": "ewwereer@1",
+        "lines": [
+            {
+                "poLineNo": 1,
+                "sku": "sku1",
+                "qty": 100,
+                "lot": "lot101"
+            },
+            {
+                "poLineNo": 2,
+                "sku": "sku2",
+                "qty": 100
+            },
+            {
+                "poLineNo": 3,
+                "sku": "sku3",
+                "qty": 100,
+                "lot": "lot103"
+            }
+        ]
+    },
+    {
+        "PO": "PO2",
+        "Vendor": "ewwereer@1",
+        "lines": [
+            {
+                "poLineNo": 1,
+                "sku": "sku4",
+                "qty": 100,
+                "lot": "lot101"
+            },
+            {
+                "poLineNo": 5,
+                "sku": "sku2",
+                "qty": 100
+            }
+        ]
+    }
+]
