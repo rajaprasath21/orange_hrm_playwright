@@ -1,4 +1,4 @@
-import {test, expect} from '../../fixtures/hooks-fixture';
+import {test, expect} from '../fixtures/hooks-fixture';
 
 test('Verify the visibility of All menus',{
     tag: ['@VISUAL', '@QA','@UAT','@DEV'],

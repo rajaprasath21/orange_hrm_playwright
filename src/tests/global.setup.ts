@@ -1,4 +1,4 @@
-import { test,expect } from '../../fixtures/hooks-fixture';
+import { test,expect } from '../fixtures/hooks-fixture';
 
 test("Global Setup for Auto Login", async({ page, loginPage, dashBoardPage})=>{
 
