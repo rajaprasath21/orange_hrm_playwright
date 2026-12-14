@@ -31,6 +31,7 @@
     "test_qa_ch_sampletag": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --project=chromium --grep=@SAMPLE",
 
     "test_uat_ch_uattag": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=uat npx playwright test --project=chromium --grep=@UAT",
+    "test_qa_ch_uattag": "npx rimraf ./allure-report ./AllureReport && cross-env ENV_NAME=qa npx playwright test --project=chromium --grep=@UAT",
     "allure:generate": "npx allure generate ./allure-results --clean -o ./allure-report"
 
   },
