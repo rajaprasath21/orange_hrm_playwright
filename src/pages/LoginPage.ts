@@ -68,10 +68,6 @@ export class LoginPage extends BasePage{
         await this.page.waitForTimeout(1000);
     }
 
-    // async getInvalidCredentialsMessage(): Promise<string>{
-    //     return await this.getText(this.invalidCredentialsMessage);
-    // }
-
     /**
      * This method return the invalid creadential message locator
      * @returns InvalidCredentialsMessageLocator

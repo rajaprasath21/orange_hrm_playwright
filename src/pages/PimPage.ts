@@ -49,8 +49,6 @@ export class PimPage extends BasePage{
     }
 
     async checkEmployeeNameHeadingVisible(){
-        //await this.page.waitForTimeout(5000);
-        //await this.waitForVisible(this.employeeNameHeading);
        await expect.soft(this.employeeNameHeading).toBeVisible();
     }
 
