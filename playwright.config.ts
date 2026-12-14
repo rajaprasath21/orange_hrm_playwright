@@ -47,7 +47,7 @@ export default defineConfig({
     navigationTimeout: 30000,
     video: 'retain-on-failure',
     trace: 'retain-on-failure', //'on-first-retry',
-    //headless: false
+    headless: true,
     screenshot: 'only-on-failure'
   },
 
