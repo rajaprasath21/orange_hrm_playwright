@@ -18,7 +18,7 @@ jobs:
     - name: Install Playwright Browsers
       run: npx playwright install --with-deps
     - name: Run Playwright tests
-      run: npm run test_uat_ch_uattag
+      run: npm run test_qa_ch_sampletag
     - uses: actions/upload-artifact@v4
       if: ${{ !cancelled() }}
       with:
