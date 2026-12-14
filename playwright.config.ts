@@ -23,14 +23,14 @@ export default defineConfig({
   /* Fail the build on CI if you accidentally left test.only in the source code. */
   forbidOnly: !!process.env.CI,
   /* Retry on CI only */
-  retries: process.env.CI ? 2 : 0,
+  retries: process.env.CI ?  1 : 0,
   /* Opt out of parallel tests on CI. */
-  workers: 1,//process.env.CI ? 1 : undefined,
+  workers: process.env.CI ? 1 : undefined,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   //reporter: 'html',
   //reporter: [['html',{open: 'always'}]],
   //reporter: [['allure-playwright',{ outputFolder: "AllureReport"}]],
-  reporter: [['html',{open: 'always'}],['allure-playwright',{ resultsDir: './AllureReport' }]],
+  reporter: [['html',{open: 'never'}],['allure-playwright',{ resultsDir: './AllureReport' }]],
   //reporter: [['html',{open: 'always'}],['allure-playwright',{ resultsDir: './playwright-report/allure-results' }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
 
