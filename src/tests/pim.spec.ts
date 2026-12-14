@@ -2,7 +2,6 @@ import { test, expect} from '../fixtures/hooks-fixture';
 import { RandomGeneration} from '../utils/RandomGeneration';
 import pimData from '../test-data/pim-data.json';
 
-
 test("Add Employee with new name",{ 
     tag: ['@UI', '@UAT'],
     annotation: {
@@ -10,15 +9,6 @@ test("Add Employee with new name",{
         description: "https://dev.azure.com/rajaprasat21/rajaprasat21/workitems/edit/5/"
     }
 }, async({ page, gotoUrl, homePage, pimPage })=>{
-
-    //await loginPage.login();
-    // await homePage.clickPimMenu();
-    // await pimPage.addEmployee(RandomGeneration.generateAlphaNumeric(8),RandomGeneration.generateAlphaNumeric(8));
-    // const message=await pimPage.getMessage();
-    // expect.soft(message).toContain("Success");
-    // await pimPage.checkEmployeeNameHeadingVisible();
-    // const empId= await pimPage.getEmployeeId();
-    // console.log("Emp Id: "+empId);
 
     await test.step('Open the PIM Menu', async()=>{
         await homePage.clickPimMenu();
