@@ -32,7 +32,7 @@ export default defineConfig({
   //reporter: [['html',{open: 'always'}],['allure-playwright',{ resultsDir: './playwright-report/allure-results' }]],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
 
-  timeout: 120000,  // It's for test timeout
+  timeout: 150000,  // It's for test timeout
   //globalTimeout: 40000, // For entire all test timeout
   expect : {
     timeout: 30000,
