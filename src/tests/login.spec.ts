@@ -21,10 +21,6 @@ test('User should Login with valid username and valid password',{
         description: "https://dev.azure.com/rajaprasat21/rajaprasat21/workitems/edit/5/"
     }
 }, async ({ page, loginPage, dashBoardPage, gotoUrl }) => {
-    //await loginPage.webPageLoad();
-    // await loginPage.enterUsername(process.env.USER!);
-    // await loginPage.enterPassword(process.env.PASS!);
-    // await loginPage.clickSignInBtn();
     await loginPage.loginWithUserInput(process.env.USER!,process.env.PASS!);
     await page.waitForTimeout(1000);
     await dashBoardPage.isDashboardTitleIsVisible();
@@ -45,7 +41,7 @@ test.describe('Invalid Login Tests',{
         }
     }, async ({ page,loginPage, gotoUrl }) => {
         await loginPage.loginWithUserInput(process.env.USER!,loginData.invalid_password);
-        await page.waitForTimeout(1000);
+        await page.waitForTimeout(3000);
         expect(await loginPage.getInvalidCredentialsMessageLocator()).toHaveText(loginData.invalid_credentials_message);
     });
     
@@ -57,7 +53,7 @@ test.describe('Invalid Login Tests',{
         }
     }, async ({ page, loginPage, gotoUrl }) => {
         await loginPage.loginWithUserInput(loginData.invalid_user,process.env.PASS!);
-        await page.waitForTimeout(1000);
+        await page.waitForTimeout(3000);
         expect(await loginPage.getInvalidCredentialsMessageLocator()).toHaveText(loginData.invalid_credentials_message);
     });
     
@@ -69,7 +65,7 @@ test.describe('Invalid Login Tests',{
         }
     }, async ({ page, loginPage, gotoUrl }) => {
         await loginPage.loginWithUserInput(loginData.invalid_user,loginData.invalid_password);
-        await page.waitForTimeout(1000);
+        await page.waitForTimeout(3000);
         expect(await loginPage.getInvalidCredentialsMessageLocator()).toHaveText(loginData.invalid_credentials_message);
     });
 
