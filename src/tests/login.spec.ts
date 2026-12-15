@@ -31,7 +31,7 @@ test('User should Login with valid username and valid password',{
 });
 
 test.describe('Invalid Login Tests',{
-    tag: '@InvalidLogin',
+    tag: ['@InvalidLogin'],
     annotation: {
         type: "Test group link",  //Story link
         description: "https://dev.azure.com/rajaprasat21/rajaprasat21/workitems/edit/5/"
