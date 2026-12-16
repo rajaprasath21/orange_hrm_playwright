@@ -47,6 +47,10 @@ export class HomePage extends BasePage{
         await this.click(this.pimMenu);
     }
 
+    async clickBuzzMenu(){
+        await this.click(this.buzzMenu);
+    }
+
     async orangeHRMLogoLocator(): Promise<Locator>{
         return await this.orangeHrmLogo;
     } 

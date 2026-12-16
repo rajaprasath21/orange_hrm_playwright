@@ -3,12 +3,14 @@ import { HomePage } from "../pages/HomePage";
 import { LoginPage } from "../pages/LoginPage"; 
 import { DashBoardPage } from "../pages/DashBoardPage";
 import { PimPage } from "../pages/PimPage";
+import { BuzzPage } from "../pages/BuzzPage";
 
 type fixture={
     loginPage: LoginPage;
     homePage: HomePage;
     dashBoardPage: DashBoardPage;
     pimPage: PimPage;
+    buzzPage: BuzzPage;
 };
 
 export const test =base.extend<fixture>({
@@ -23,6 +25,9 @@ export const test =base.extend<fixture>({
     },
     pimPage: async({ page },use)=>{
         await use(new PimPage(page));
+    },
+    buzzPage: async({ page },use)=>{
+        await use(new BuzzPage(page));
     }
 });
 

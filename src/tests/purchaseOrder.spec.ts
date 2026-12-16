@@ -3,7 +3,7 @@ import { PurchaseOrder } from '../interfaces/PoData';
 import poData from '../test-data/po-data.json';
 
 test('Retrieve PO details',{
-    tag: ['@SAMPLE', '@DEV'],
+    tag: ['@QA', '@DEV'],
     annotation: {
         type: 'Testcase Link',
         description: "https://dev.azure.com/rajaprasat21/rajaprasat21/workitems/edit/5/"
