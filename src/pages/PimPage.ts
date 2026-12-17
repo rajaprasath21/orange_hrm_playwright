@@ -6,6 +6,7 @@ export class PimPage extends BasePage{
 
     private readonly AddButton: Locator;
     private readonly empFirstName: Locator;
+    private readonly empMiddleName: Locator;
     private readonly empLastName: Locator;
     private readonly saveBtn: Locator;
     private readonly empId: Locator;
@@ -16,6 +17,7 @@ export class PimPage extends BasePage{
         super(page);
         this.AddButton=this.page.locator("//button[normalize-space()='Add']");
         this.empFirstName=this.page.locator("input[name='firstName']");
+        this.empMiddleName=this.page.getByRole('textbox', {name: 'Middle Name', exact: true});
         this.empLastName=this.page.locator("input[name='lastName']");
         this.saveBtn=this.page.locator("//button[normalize-space()='Save']");
         this.empId=this.page.locator("//label[normalize-space()='Employee Id']/parent::div/following-sibling::div/input");
@@ -29,6 +31,10 @@ export class PimPage extends BasePage{
 
     async enterEmployeeFirstName(firstName: string){
         await this.fill(this.empFirstName,firstName);
+    }
+
+    async enterEmployeeMiddleName(middleName: string){
+        await this.fill(this.empMiddleName,middleName);
     }
 
     async enterEmployeeLastName(lastName: string){
@@ -52,9 +58,12 @@ export class PimPage extends BasePage{
        await expect.soft(this.employeeNameHeading).toBeVisible();
     }
 
-    async addEmployee(firstName: string, lastName: string){
+    async addEmployee(firstName: string, lastName: string, middleName?:string){
         await this.clickAddButton();
         await this.enterEmployeeFirstName(firstName);
+        if(middleName){
+            await this.enterEmployeeMiddleName(middleName);
+        }
         await this.enterEmployeeLastName(lastName);
         await this.clickSave();
     }
