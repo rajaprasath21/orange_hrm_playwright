@@ -1,4 +1,4 @@
-import {test as base} from "@playwright/test"
+import {test as base, expect} from "@playwright/test"
 import { HomePage } from "../pages/HomePage";
 import { LoginPage } from "../pages/LoginPage"; 
 import { DashBoardPage } from "../pages/DashBoardPage";
@@ -31,4 +31,5 @@ export const test =base.extend<fixture>({
     }
 });
 
-export {expect} from "@playwright/test";
+//export {expect} from "@playwright/test";
+export {expect} ;

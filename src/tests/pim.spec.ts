@@ -96,7 +96,7 @@ test.describe("Employee Creation tests", {
     
         await test.step('Verifying Employee heading for created employee is visible or not', async()=>{
             await pimPage.checkEmployeeNameHeadingVisible();
-            pimPage.attachScreenshot("Verifying the success message",test);
+            pimPage.attachScreenshot("Verifying Employee heading for created employee is visible or not",test);
             const empId= await pimPage.getEmployeeId();
             console.log("Emp Id: "+empId);
         });

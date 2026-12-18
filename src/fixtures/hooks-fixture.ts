@@ -1,10 +1,15 @@
-import {test as base } from "../fixtures/page-fixture";
+import {test as base, expect } from "../fixtures/page-fixture";
 
 
 type hooksFixture={
     gotoUrl: void;
     logout: void;
 }
+
+// interface hooksFixture{
+//     gotoUrl: void;
+//     logout: void;
+// }
 
 export const test=base.extend<hooksFixture>({
     gotoUrl: async({ loginPage },use)=>{
@@ -17,4 +22,5 @@ export const test=base.extend<hooksFixture>({
     }
 })
 
-export {expect} from "@playwright/test";
+// export {expect} from "@playwright/test";
+export {expect};
