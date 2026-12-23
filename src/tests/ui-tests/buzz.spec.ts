@@ -1,5 +1,5 @@
-import {test, expect} from '../fixtures/hooks-fixture';
-import { RandomGeneration } from '../utils/RandomGeneration';
+import {test, expect} from '../../fixtures/hooks-fixture';
+import { RandomGeneration } from '../../utils/RandomGeneration';
 
 test('Posting the new post in Buzz',{
     tag: ['@QA', '@DEV', '@SAMPLE'],

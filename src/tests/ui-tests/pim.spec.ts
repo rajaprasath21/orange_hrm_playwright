@@ -1,6 +1,6 @@
-import { test, expect} from '../fixtures/hooks-fixture';
-import { RandomGeneration} from '../utils/RandomGeneration';
-import pimData from '../test-data/pim-data.json';
+import { test, expect} from '../../fixtures/hooks-fixture';
+import { RandomGeneration} from '../../utils/RandomGeneration';
+import pimData from '../../test-data/ui/pim-data.json';
 
 test.describe.configure({ mode: 'serial' });
 

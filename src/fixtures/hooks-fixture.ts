@@ -1,4 +1,4 @@
-import {test as base, expect } from "../fixtures/page-fixture";
+import {test as base, expect } from "../fixtures/common-fixture";
 
 
 type hooksFixture={
@@ -22,5 +22,5 @@ export const test=base.extend<hooksFixture>({
     }
 })
 
-// export {expect} from "@playwright/test";
+//export {expect} from "@playwright/test";
 export {expect};

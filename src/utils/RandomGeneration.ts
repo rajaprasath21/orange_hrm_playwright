@@ -2,12 +2,11 @@
  
 export class RandomGeneration {
  
-    private static readonly UPPER = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
-    private static readonly LOWER = "abcdefghijklmnopqrstuvwxyz";
-    private static readonly DIGITS = "0123456789";
-    private static readonly SPECIAL = "!@#$%^&*()-_=+[]{}<>?";
- 
-    private static readonly ALL =
+    private static readonly UPPER: string = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    private static readonly LOWER: string  = "abcdefghijklmnopqrstuvwxyz";
+    private static readonly DIGITS: string  = "0123456789";
+    private static readonly SPECIAL: string  = "!@#$%^&*()-_=+[]{}<>?";
+    private static readonly ALL: string  =
         RandomGeneration.UPPER +
         RandomGeneration.LOWER +
         RandomGeneration.DIGITS;

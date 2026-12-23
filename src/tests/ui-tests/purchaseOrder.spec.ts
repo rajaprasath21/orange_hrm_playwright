@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
-import { PurchaseOrder } from '../interfaces/PoData';
-import poData from '../test-data/po-data.json';
+import { PurchaseOrder } from '../../interfaces/PoData';
+import poData from '../../test-data/ui/po-data.json';
 
 test('Retrieve PO details',{
     tag: ['@QA', '@DEV'],

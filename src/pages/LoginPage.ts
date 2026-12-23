@@ -43,7 +43,7 @@ export class LoginPage extends BasePage{
      * This method to load the web url
      */
     async pageLoad(): Promise<void>{
-        await this.page.goto(process.env.URL! + "web/index.php/auth/login", { waitUntil: "load", timeout: 12000 });
+        await this.page.goto(process.env.BASE_URL! + "web/index.php/auth/login", { waitUntil: "load", timeout: 12000 });
     }
 
     /**
