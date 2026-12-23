@@ -40,7 +40,6 @@ pipeline {
 
         stage('Run Playwright Tests') {
             steps {
-                //bat 'npm run test_qa_ch_uattag'
                 bat 'npm run test_qa_ch_api_uattag'
         }
     }
