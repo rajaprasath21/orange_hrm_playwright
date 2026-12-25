@@ -1,7 +1,6 @@
 import { Page, Locator, expect } from "@playwright/test";
 import { BasePage } from "./BasePage";
 
-
 export class DashBoardPage extends BasePage{
 
     private readonly dashboardHeading : Locator;

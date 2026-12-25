@@ -54,7 +54,6 @@ export class BasePage{
         return await locator.isVisible();
     }
 
-
     protected async waitForVisible(locator: Locator): Promise<void>{
         await locator.waitFor({state: "visible"});
     }

@@ -1,4 +1,3 @@
-//import { RandomGeneration } from "./RandomGeneration";
  
 export class RandomGeneration {
  

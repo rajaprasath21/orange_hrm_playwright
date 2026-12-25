@@ -9,9 +9,8 @@ test('Posting the new post in Buzz',{
     }
 }, async({ page, gotoUrl, homePage, buzzPage })=>{
 
-    //await page.waitForLoadState();
-
     await test.step('Open the Buzz menu', async()=>{
+        //await page.waitForLoadState();
         await homePage.clickBuzzMenu();
     })
 

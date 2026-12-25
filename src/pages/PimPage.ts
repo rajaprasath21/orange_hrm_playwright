@@ -1,7 +1,6 @@
 import {Page, Locator, expect} from '@playwright/test';
 import { BasePage } from './BasePage';
 
-
 export class PimPage extends BasePage{
 
     private readonly AddButton: Locator;
@@ -12,6 +11,8 @@ export class PimPage extends BasePage{
     private readonly empId: Locator;
     private readonly message: Locator;
     private readonly employeeNameHeading: Locator;
+    private readonly profilePicture: Locator;
+    private readonly uplImagebutton: Locator;
 
     constructor(page: Page){
         super(page);
@@ -23,6 +24,8 @@ export class PimPage extends BasePage{
         this.empId=this.page.locator("//label[normalize-space()='Employee Id']/parent::div/following-sibling::div/input");
         this.message=this.page.locator(".oxd-text--toast-title");
         this.employeeNameHeading=this.page.locator(".--strong");
+        this.profilePicture=this.page.getByRole('img', { name: 'profile picture' }).nth(1);
+        this.uplImagebutton=this.page.getByRole('button', { name: 'Choose File' });
     }
 
     async clickAddButton(){
@@ -66,6 +69,15 @@ export class PimPage extends BasePage{
         }
         await this.enterEmployeeLastName(lastName);
         await this.clickSave();
+    }
+
+    async clickProfilePicture(){
+        await this.click(this.profilePicture);
+    }
+
+    async uploadProfileimage(imgPath: string ): Promise<void>{
+        await this.uplImagebutton.setInputFiles(imgPath);
+        await this.click(this.saveBtn);
     }
     
 }

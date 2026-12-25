@@ -1,6 +1,5 @@
 import {Locator, Page} from "@playwright/test";
 import { BasePage} from "./BasePage";
-//import { ConfigManager } from "../config/ConfigManager";
 
 export class LoginPage extends BasePage{
     private readonly usernameField: Locator;

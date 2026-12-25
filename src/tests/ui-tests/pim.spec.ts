@@ -12,7 +12,7 @@ test.describe("Employee Creation tests", {
     }
 },()=>{
 
-    test("Add Employee with new name",{ 
+    test("Add Employee with new name & upload the profile picture",{ 
         tag: ['@UI', '@UAT'],
         annotation: {
             type: "Test case link",
@@ -30,15 +30,24 @@ test.describe("Employee Creation tests", {
     
         await test.step('Verifying the success message', async()=>{
             const message=await pimPage.getMessage();
+            pimPage.attachScreenshot("Verifying the success message",test);
             expect.soft(message).toContain(pimData.success_message);
         });
     
         await test.step('Verifying Employee heading for created employee is visible or not', async()=>{
             await pimPage.checkEmployeeNameHeadingVisible();
+            //pimPage.attachScreenshot("Verifying Employee heading for created employee",test);
             const empId= await pimPage.getEmployeeId();
             console.log("Emp Id: "+empId);
         });
-    
+
+        await test.step('Upload the profile picture & Verify the message', async()=>{
+            await pimPage.clickProfilePicture();
+            await pimPage.uploadProfileimage("src/test-data/images/photo1.jpg");
+            const message=await pimPage.getMessage();
+            expect.soft(message).toContain(pimData.success_message);
+        });
+   
     })
     
     test("Add Employee with existing name",{ 

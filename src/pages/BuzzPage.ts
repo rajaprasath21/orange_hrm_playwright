@@ -1,7 +1,6 @@
 import { BasePage } from "./BasePage";
 import { Page, Locator } from "@playwright/test";
 
-
 export class BuzzPage extends BasePage{
 
     private readonly postTextBox: Locator;
