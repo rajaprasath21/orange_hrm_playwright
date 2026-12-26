@@ -43,9 +43,10 @@ test.describe("Employee Creation tests", {
 
         await test.step('Upload the profile picture & Verify the message', async()=>{
             await pimPage.clickProfilePicture();
-            await pimPage.uploadProfileimage("src/test-data/images/photo1.jpg");
+            await pimPage.uploadProfileimage("src/test-data/images/profile-picture.png");
             const message=await pimPage.getMessage();
             expect.soft(message).toContain(pimData.success_message);
+            pimPage.attachScreenshot("Profile Picture",test);
         });
    
     })
